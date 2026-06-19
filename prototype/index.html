@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TriNova | Content Repurposing Engine AI</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    :root {
+      /* Colors */
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: rgba(79, 70, 229, 0.08);
+      --primary-border: rgba(79, 70, 229, 0.2);
+      --accent: #aa3bff;
+      --accent-light: rgba(170, 59, 255, 0.08);
+      
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      
+      /* Semantics */
+      --bg: var(--slate-50);
+      --card-bg: #ffffff;
+      --border: var(--slate-200);
+      --text: var(--slate-700);
+      --text-heading: var(--slate-900);
+      
+      /* Typography */
+      --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      /* Grid / Layout */
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--slate-300);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--slate-400);
+    }
+
+    /* Layout Structure */
+    .app-container {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Sidebar */
+    aside {
+      width: var(--sidebar-width);
+      background-color: var(--slate-900);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.05);
+      z-index: 10;
+    }
+
+    .brand-section {
+      padding: 24px;
+      border-b: 1px solid var(--slate-800);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #13192e 0%, #0c0f1d 100%);
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .brand-logo i {
+      width: 20px;
+      height: 20px;
+      animation: pulse 3s infinite;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(to right, #ffffff, var(--slate-200));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 0.7rem;
+      color: #6366f1;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav {
+      flex: 1;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--slate-400);
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--primary) 0%, #6366f1 100%);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    .nav-btn i {
+      width: 18px;
+      height: 18px;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-t: 1px solid var(--slate-800);
+      background-color: rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary);
+      border-radius: 99px;
+      box-shadow: 0 0 8px var(--primary);
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Main Area */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--slate-50);
+    }
+
+    header {
+      height: 64px;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+    }
+
+    header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      background: none;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .badge-demo {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      background-color: var(--slate-100);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+    }
+
+    /* Content Tabs wrapper */
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Notifications (Toast) */
+    .toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(-50px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* TAB 1: DASHBOARD */
+    .pitch-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f0b29 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .pitch-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pitch-banner span {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #818cf8;
+      background-color: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .pitch-banner h3 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .pitch-banner p {
+      color: var(--slate-300);
+      font-size: 0.9rem;
+      max-width: 650px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .pitch-banner-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: var(--slate-900);
+    }
+    .btn-light:hover {
+      background-color: var(--slate-100);
+    }
+    .btn-banner-outline {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .btn-banner-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .stat-icon {
+      padding: 14px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon-purple {
+      background-color: rgba(79, 70, 229, 0.06);
+      color: var(--primary);
+    }
+    .stat-icon-blue {
+      background-color: rgba(3b, 82, 254, 0.06);
+      color: #3b82fe;
+    }
+    .stat-icon-amber {
+      background-color: rgba(245, 158, 11, 0.06);
+      color: #f59e0b;
+    }
+    .stat-icon-teal {
+      background-color: rgba(20, 184, 166, 0.06);
+      color: #14b8a6;
+    }
+
+    .stat-icon i {
+      width: 24px;
+      height: 24px;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value-container {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    .stat-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .stat-tag-green {
+      background-color: #ecfdf5;
+      color: #059669;
+    }
+    .stat-tag-blue {
+      background-color: #eff6ff;
+      color: #2563eb;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* Dashboard Columns */
+    .dash-columns {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+    }
+
+    .dash-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .dash-card-header {
+      margin-bottom: 24px;
+    }
+
+    .dash-card-header h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .dash-card-header p {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .virality-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .virality-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .virality-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .virality-platform {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .platform-badge-pill {
+      color: white;
+      padding: 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .platform-badge-pill i {
+      width: 14px;
+      height: 14px;
+    }
+
+    .bg-linkedin { background-color: #0077b5; }
+    .bg-twitter { background-color: #1da1f2; }
+    .bg-instagram { background-color: #e1306c; }
+    .bg-newsletter { background-color: #0d9488; }
+    .bg-blog { background-color: #4f46e5; }
+
+    .virality-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--slate-100);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .virality-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%);
+      border-radius: 99px;
+      transition: width 1s ease;
+    }
+
+    .dash-ops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dash-op-btn {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .dash-op-btn:hover {
+      background-color: var(--slate-100);
+      border-color: var(--slate-300);
+    }
+
+    .dash-op-text span {
+      font-size: 0.7rem;
+      color: var(--slate-400);
+      font-weight: 700;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .dash-op-text h5 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-top: 2px;
+    }
+
+    .dash-op-btn i {
+      color: var(--slate-400);
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .dash-op-btn:hover i {
+      transform: translateX(3px);
+      color: var(--primary);
+    }
+
+    /* TAB 2: INGEST CONTENT */
+    .ingest-box {
+      max-w: 850px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .ingest-box-header {
+      background: linear-gradient(135deg, var(--slate-800) 0%, var(--slate-900) 100%);
+      color: white;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ingest-box-header h3 {
+      font-size: 1.4rem;
+      color: white;
+    }
+
+    .ingest-box-header p {
+      font-size: 0.8rem;
+      color: var(--slate-400);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .ingest-form {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    select.form-input {
+      background-color: #ffffff;
+      cursor: pointer;
+    }
+
+    .form-textarea-wrapper {
+      position: relative;
+    }
+
+    .form-textarea-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .form-textarea-charcount {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      font-weight: 600;
+    }
+
+    .form-textarea {
+      width: 100%;
+      height: 220px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-weight: 500;
+      outline: none;
+      resize: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      border-top: 1px solid var(--slate-100);
+      padding-top: 24px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+    }
+    .btn-outline:hover {
+      background-color: var(--slate-50);
+      border-color: var(--slate-300);
+    }
+
+    /* Ingestion Loader */
+    .ingest-loader {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      min-height: 400px;
+      text-align: center;
+    }
+
+    .loader-ring {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 32px;
+    }
+
+    .loader-ring-outer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      border: 4px border-solid;
+      border-color: rgba(79, 70, 229, 0.1);
+    }
+
+    .loader-ring-spinner {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      border: 4px solid transparent;
+      border-top-color: var(--primary);
+      animation: spin 1s linear infinite;
+    }
+
+    .loader-ring i {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+      inset: 0;
+      margin: auto;
+      animation: pulse 2s infinite;
+    }
+
+    .ingest-loader h4 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .ingest-loader-step {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      height: 20px;
+      margin-bottom: 24px;
+    }
+
+    .loader-progress-bg {
+      width: 280px;
+      height: 8px;
+      background-color: var(--slate-100);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .loader-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .loader-info-card {
+      max-width: 420px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* TAB 3: ASSET HUB */
+    .assets-empty-state {
+      max-width: 440px;
+      margin: 80px auto;
+      text-align: center;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+    }
+
+    .assets-empty-icon {
+      width: 80px;
+      height: 80px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .assets-empty-icon i {
+      width: 36px;
+      height: 36px;
+    }
+
+    .assets-empty-state h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .assets-empty-state p {
+      font-size: 0.85rem;
+      color: var(--slate-400);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .assets-grid-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr 300px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .assets-menu-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .assets-menu-card h5 {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate-400);
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      padding-left: 8px;
+    }
+
+    .asset-tab-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      transition: all 0.2s ease;
+    }
+
+    .asset-tab-btn:hover {
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+    }
+
+    .asset-tab-btn.active {
+      background-color: var(--slate-900);
+      color: #ffffff;
+    }
+
+    .asset-tab-btn-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .asset-tab-btn-title span {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 6px;
+      color: white;
+    }
+    .asset-tab-btn-title span i {
+      width: 14px;
+      height: 14px;
+    }
+
+    .asset-tab-btn-score {
+      font-size: 0.75rem;
+      background-color: var(--slate-100);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .asset-tab-btn.active .asset-tab-btn-score {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .asset-editor-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 480px;
+    }
+
+    .asset-editor-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--slate-200);
+      background-color: var(--slate-50);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .asset-editor-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .asset-editor-title i {
+      width: 16px;
+      height: 16px;
+    }
+
+    .asset-editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon-only {
+      background: none;
+      border: 1px solid var(--slate-200);
+      color: var(--slate-500);
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon-only:hover {
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+    }
+
+    .btn-mini {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-mini:hover {
+      background-color: rgba(79, 70, 229, 0.15);
+    }
+
+    .asset-editor-body {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+    }
+
+    .asset-textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      resize: none;
+      color: var(--slate-800);
+    }
+
+    .asset-editor-footer {
+      padding: 16px 24px;
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .asset-editor-footer p {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--slate-400);
+    }
+
+    .asset-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .virality-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .asset-sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate-400);
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .asset-sidebar-title i {
+      width: 16px;
+      height: 16px;
+    }
+
+    .virality-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .virality-gauge {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .virality-gauge svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .virality-gauge circle {
+      fill: transparent;
+      stroke-width: 5;
+    }
+
+    .virality-gauge-track {
+      stroke: var(--slate-100);
+    }
+
+    .virality-gauge-fill {
+      stroke: var(--primary);
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s ease;
+    }
+
+    .virality-gauge-value {
+      position: absolute;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--slate-800);
+    }
+
+    .virality-status h6 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    .virality-status p {
+      font-size: 0.7rem;
+      color: var(--slate-400);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .virality-metrics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .virality-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .virality-metric-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .virality-metric-info span:last-child {
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    .virality-metric-bar {
+      width: 100%;
+      height: 4px;
+      background-color: var(--slate-100);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .virality-metric-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: 99px;
+    }
+
+    .virality-tips {
+      border-top: 1px solid var(--slate-100);
+      padding-top: 16px;
+    }
+
+    .virality-tips ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .virality-tips li {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      display: flex;
+      align-items: start;
+      gap: 8px;
+    }
+
+    .virality-tips li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background-color: var(--primary);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .monetization-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .monetization-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .money-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .money-block span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .money-block p {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    .money-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .money-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* TAB 4: CONTENT CALENDAR */
+    .calendar-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+    }
+
+    .calendar-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .calendar-card-header h3 {
+      font-size: 1.25rem;
+    }
+
+    .calendar-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    td {
+      padding: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .table-cell-title {
+      font-weight: 700;
+      color: var(--slate-850);
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .platform-badge-li { background-color: #eff6ff; color: #1d4ed8; }
+    .platform-badge-tw { background-color: #f8fafc; color: #0f172a; border: 1px solid var(--slate-200); }
+    .platform-badge-ig { background-color: #fdf2f8; color: #db2777; }
+    .platform-badge-nl { background-color: #f0fdfa; color: #0d9488; }
+    .platform-badge-bo { background-color: #f5f3ff; color: #4f46e5; }
+
+    .status-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .status-badge-scheduled { background-color: #fef3c7; color: #d97706; }
+    .status-badge-published { background-color: #d1fae5; color: #065f46; }
+
+    .table-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+    .btn-link-danger {
+      color: #ef4444;
+    }
+
+    .calendar-grid-card {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .calendar-grid-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .calendar-grid-dates {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      height: 220px;
+    }
+
+    .calendar-date-cell {
+      background-color: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 40px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .calendar-date-cell.today {
+      background-color: var(--primary-light);
+      border-color: rgba(79, 70, 229, 0.4);
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .calendar-dots-wrapper {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .calendar-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+    }
+
+    /* TAB 5: ANALYTICS */
+    .analytics-summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .analytics-chart-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+      margin-bottom: 32px;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 240px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .chart-svg-box {
+      width: 100%;
+      height: 180px;
+      overflow: visible;
+    }
+
+    .chart-labels-x {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: flex-end;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      margin-top: 16px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* TAB 6: SETTINGS */
+    .settings-box {
+      max-w: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .settings-section-header h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .settings-section-header p {
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      font-weight: 600;
+    }
+
+    .settings-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .settings-input-group label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-box {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .info-box i {
+      color: var(--primary);
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .info-box h6 {
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .settings-footer-btn {
+      align-self: flex-end;
+    }
+
+    .credits-card {
+      background: linear-gradient(135deg, var(--slate-900) 0%, #1e1b4b 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .credits-card h5 {
+      color: #818cf8;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .credits-card p {
+      font-size: 0.8rem;
+      color: var(--slate-300);
+      max-width: 380px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .credits-version {
+      font-size: 0.65rem;
+      color: var(--slate-500);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 16px;
+      letter-spacing: 1px;
+    }
+
+    /* MODAL: SCHEDULER */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-header h4 i {
+      width: 18px;
+      height: 18px;
+      color: var(--primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-selected-asset-box {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-selected-asset-icon {
+      padding: 6px;
+      border-radius: 8px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-selected-asset-icon i {
+      width: 16px;
+      height: 16px;
+    }
+
+    .modal-selected-asset-info span:first-child {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .modal-selected-asset-info span:last-child {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* Keyframes */
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.8;
+        transform: scale(0.95);
+      }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toastBox">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">Copy saved successfully!</span>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside>
+      <div class="brand-section">
+        <div class="brand-logo">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div class="brand-text">
+          <h1>TriNova</h1>
+          <p>Repurposer AI</p>
+        </div>
+      </div>
+      
+      <nav>
+        <button class="nav-btn active" onclick="switchTab('dashboard')">
+          <i data-lucide="layout-dashboard"></i>
+          Dashboard
+        </button>
+        <button class="nav-btn" onclick="switchTab('ingest')">
+          <i data-lucide="upload-cloud"></i>
+          Ingest Content
+        </button>
+        <button class="nav-btn" onclick="switchTab('assets')">
+          <i data-lucide="files"></i>
+          Asset Hub
+          <span class="nav-badge" id="navAssetCount" style="display:none;">0</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('calendar')">
+          <i data-lucide="calendar"></i>
+          Content Calendar
+        </button>
+        <button class="nav-btn" onclick="switchTab('analytics')">
+          <i data-lucide="bar-chart-3"></i>
+          Performance
+        </button>
+        <button class="nav-btn" onclick="switchTab('settings')">
+          <i data-lucide="settings"></i>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span id="sidebarStatusText">Simulated Mock Mode</span>
+      </div>
+    </aside>
+
+    <!-- Main View Content -->
+    <main>
+      
+      <header>
+        <h2 id="headerTitle">Dashboard</h2>
+        <div class="header-actions">
+          <span class="badge-demo">⚡ Free Prototype Version</span>
+          <button class="btn btn-primary" onclick="switchTab('ingest')">
+            <i data-lucide="plus"></i>
+            Repurpose Content
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD -->
+      <div class="tab-content active" id="tab-dashboard">
+        
+        <!-- Pitch Banner -->
+        <div class="pitch-banner">
+          <span>Smart AI Platform</span>
+          <h3>"Create Once. Publish Everywhere."</h3>
+          <p>
+            Transform a single blog post, outline, or document into platform-optimized snippets in seconds. Amplify your reach, save time, and schedule social distribution automatically.
+          </p>
+          <div class="pitch-banner-actions">
+            <button class="btn btn-light" onclick="switchTab('ingest')">Start Ingesting</button>
+            <button class="btn btn-banner-outline" onclick="loadDemoText()">Load Demo Text</button>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="stats-grid">
+          
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-purple">
+              <i data-lucide="clock"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="statTimeSaved">16h</span>
+                <span class="stat-tag stat-tag-green">80% Saved</span>
+              </div>
+              <span class="stat-label">Creator Time Saved</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="statViews">24,500</span>
+                <span class="stat-tag stat-tag-blue">Est. Reach</span>
+              </div>
+              <span class="stat-label">Simulated Views</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-amber">
+              <i data-lucide="calendar"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="statScheduled">0</span>
+                <span class="stat-tag stat-tag-blue">Queues</span>
+              </div>
+              <span class="stat-label">Scheduled Posts</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-teal">
+              <i data-lucide="dollar-sign"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="statConversions">188</span>
+                <span class="stat-tag stat-tag-green">6.4% ER</span>
+              </div>
+              <span class="stat-label">Generated Leads</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Column Layout for charts & menus -->
+        <div class="dash-columns">
+          
+          <!-- Platform Averages -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h4>Platform Virality Performance</h4>
+              <p>Average virality scores per optimized channel</p>
+            </div>
+            <div class="virality-list">
+              
+              <div class="virality-row">
+                <div class="virality-meta">
+                  <div class="virality-platform">
+                    <span class="platform-badge-pill bg-linkedin"><i data-lucide="linkedin"></i></span>
+                    LinkedIn Post
+                  </div>
+                  <span id="dashScore-linkedin">85% Score</span>
+                </div>
+                <div class="virality-bar-bg">
+                  <div class="virality-bar-fill" id="dashBar-linkedin" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <div class="virality-row">
+                <div class="virality-meta">
+                  <div class="virality-platform">
+                    <span class="platform-badge-pill bg-twitter"><i data-lucide="message-circle"></i></span>
+                    X Thread
+                  </div>
+                  <span id="dashScore-twitter">80% Score</span>
+                </div>
+                <div class="virality-bar-bg">
+                  <div class="virality-bar-fill" id="dashBar-twitter" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <div class="virality-row">
+                <div class="virality-meta">
+                  <div class="virality-platform">
+                    <span class="platform-badge-pill bg-instagram"><i data-lucide="instagram"></i></span>
+                    Instagram Reels Script
+                  </div>
+                  <span id="dashScore-instagram">82% Score</span>
+                </div>
+                <div class="virality-bar-bg">
+                  <div class="virality-bar-fill" id="dashBar-instagram" style="width: 82%;"></div>
+                </div>
+              </div>
+
+              <div class="virality-row">
+                <div class="virality-meta">
+                  <div class="virality-platform">
+                    <span class="platform-badge-pill bg-newsletter"><i data-lucide="mail"></i></span>
+                    Email Newsletter
+                  </div>
+                  <span id="dashScore-newsletter">78% Score</span>
+                </div>
+                <div class="virality-bar-bg">
+                  <div class="virality-bar-fill" id="dashBar-newsletter" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <div class="virality-row">
+                <div class="virality-meta">
+                  <div class="virality-platform">
+                    <span class="platform-badge-pill bg-blog"><i data-lucide="file-text"></i></span>
+                    Blog Outline
+                  </div>
+                  <span id="dashScore-blog_outline">72% Score</span>
+                </div>
+                <div class="virality-bar-bg">
+                  <div class="virality-bar-fill" id="dashBar-blog_outline" style="width: 72%;"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h4>Quick Actions</h4>
+              <p>Shortcuts for rapid prototype testing</p>
+            </div>
+            <div class="dash-ops-list">
+              
+              <div class="dash-op-btn" onclick="loadDemoText(); switchTab('ingest');">
+                <div class="dash-op-text">
+                  <span>Ingest Demo Text</span>
+                  <h5>Load SaaS Guide</h5>
+                </div>
+                <i data-lucide="arrow-right"></i>
+              </div>
+
+              <div class="dash-op-btn" onclick="goToAssetHubChecked()">
+                <div class="dash-op-text">
+                  <span>Edit Generated Text</span>
+                  <h5>Go to Asset Hub</h5>
+                </div>
+                <i data-lucide="arrow-right"></i>
+              </div>
+
+              <div class="dash-op-btn" onclick="switchTab('calendar')">
+                <div class="dash-op-text">
+                  <span>Check Distribution Grid</span>
+                  <h5>Open Calendar</h5>
+                </div>
+                <i data-lucide="arrow-right"></i>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TAB 2: INGEST CONTENT -->
+      <div class="tab-content" id="tab-ingest">
+        <div class="ingest-box" id="ingestPanel">
+          <div class="ingest-box-header">
+            <div>
+              <h3>AI Ingestion Panel</h3>
+              <p>Ingest a source document to generate platform-native assets automatically</p>
+            </div>
+            <button class="btn btn-banner-outline" type="button" onclick="loadDemoText()">⚡ Auto Load Demo Data</button>
+          </div>
+
+          <form class="ingest-form" onsubmit="executeSimulation(event)">
+            <div class="form-group-grid">
+              <div class="form-group">
+                <label>Source Content Title</label>
+                <input class="form-input" id="ingestTitle" type="text" placeholder="e.g. Scaling SaaS to $10k MRR or Link Building Hacks" required />
+              </div>
+              <div class="form-group">
+                <label>Source Type</label>
+                <select class="form-input" id="ingestType">
+                  <option value="blog">Blog Post</option>
+                  <option value="podcast">Podcast Transcript</option>
+                  <option value="video">Video Script</option>
+                  <option value="webinar">Webinar Notes</option>
+                  <option value="outline">Raw Notes/Outline</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-grid">
+              <div class="form-group">
+                <label>Target Audience Tone</label>
+                <select class="form-input" id="ingestTone">
+                  <option value="professional">Professional & Direct</option>
+                  <option value="casual">Casual & Story-driven</option>
+                  <option value="witty">Witty, Bold & Direct</option>
+                  <option value="academic">Academic & Analytical</option>
+                  <option value="inspirational">Inspirational & Motivational</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Target Audience Persona (Optional)</label>
+                <input class="form-input" id="ingestAudience" type="text" placeholder="e.g. SaaS Founders, Marketers" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-textarea-label">
+                <label>Source Content Text</label>
+                <span class="form-textarea-charcount" id="textareaCharcount">0 characters</span>
+              </div>
+              <textarea class="form-textarea" id="ingestText" placeholder="Paste your article, podcast transcript, outline, or document text here..." oninput="updateCharCount()" required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button class="btn btn-outline" type="button" onclick="clearIngestForm()">Clear Inputs</button>
+              <button class="btn btn-primary" type="submit">
+                <i data-lucide="sparkles"></i>
+                Repurpose & Generate Assets
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Simulated Loading overlay -->
+        <div class="ingest-box ingest-loader" id="ingestLoader">
+          <div class="loader-ring">
+            <div class="loader-ring-outer"></div>
+            <div class="loader-ring-spinner"></div>
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h4>Analyzing Content with TriNova Engine...</h4>
+          <p class="ingest-loader-step" id="loaderStepText">Uploading raw content...</p>
+          <div class="loader-progress-bg">
+            <div class="loader-progress-fill" id="loaderProgressFill"></div>
+          </div>
+          <div class="loader-info-card">
+            Our simulated AI script is parsing the source structure, identifying key takeaways, formatting channel copies, and predicting virality scores locally.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ASSET HUB -->
+      <div class="tab-content" id="tab-assets">
+        
+        <!-- Empty State -->
+        <div class="assets-empty-state" id="assetsEmptyState">
+          <div class="assets-empty-icon">
+            <i data-lucide="files"></i>
+          </div>
+          <h4>No Assets Generated Yet</h4>
+          <p>Please upload content in the Ingest tab or click the button below to pre-populate mock copies for testing.</p>
+          <button class="btn btn-primary" onclick="loadDemoText(); switchTab('ingest');">Go to Ingest Content</button>
+        </div>
+
+        <!-- Asset Grid Interface -->
+        <div class="assets-grid-layout" id="assetsMainLayout" style="display:none;">
+          
+          <!-- Left menu -->
+          <div class="assets-menu-card">
+            <h5>Select Channel</h5>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button class="asset-tab-btn active" id="btnTab-linkedin" onclick="selectAssetTab('linkedin')">
+                <div class="asset-tab-btn-title">
+                  <span class="bg-linkedin"><i data-lucide="linkedin"></i></span>
+                  LinkedIn Post
+                </div>
+                <span class="asset-tab-btn-score" id="menuScore-linkedin">85%</span>
+              </button>
+              
+              <button class="asset-tab-btn" id="btnTab-twitter" onclick="selectAssetTab('twitter')">
+                <div class="asset-tab-btn-title">
+                  <span class="bg-twitter"><i data-lucide="message-circle"></i></span>
+                  X Thread
+                </div>
+                <span class="asset-tab-btn-score" id="menuScore-twitter">80%</span>
+              </button>
+
+              <button class="asset-tab-btn" id="btnTab-instagram" onclick="selectAssetTab('instagram')">
+                <div class="asset-tab-btn-title">
+                  <span class="bg-instagram"><i data-lucide="instagram"></i></span>
+                  Instagram Reels
+                </div>
+                <span class="asset-tab-btn-score" id="menuScore-instagram">82%</span>
+              </button>
+
+              <button class="asset-tab-btn" id="btnTab-newsletter" onclick="selectAssetTab('newsletter')">
+                <div class="asset-tab-btn-title">
+                  <span class="bg-newsletter"><i data-lucide="mail"></i></span>
+                  Newsletter
+                </div>
+                <span class="asset-tab-btn-score" id="menuScore-newsletter">78%</span>
+              </button>
+
+              <button class="asset-tab-btn" id="btnTab-blog_outline" onclick="selectAssetTab('blog_outline')">
+                <div class="asset-tab-btn-title">
+                  <span class="bg-blog"><i data-lucide="file-text"></i></span>
+                  Blog Outline
+                </div>
+                <span class="asset-tab-btn-score" id="menuScore-blog_outline">72%</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Text Editor -->
+          <div class="asset-editor-card">
+            <div class="asset-editor-header">
+              <div class="asset-editor-title">
+                <span id="editorIcon" class="platform-badge-pill bg-linkedin"><i data-lucide="linkedin"></i></span>
+                <span id="editorTitle">LinkedIn Post</span>
+              </div>
+              <div class="asset-editor-actions">
+                <button class="btn-icon-only" onclick="copyAssetContent()" title="Copy to Clipboard">
+                  <i data-lucide="copy" style="width:16px; height:16px;"></i>
+                </button>
+                <button class="btn-mini" onclick="openScheduleModal()">
+                  <i data-lucide="calendar"></i>
+                  Schedule
+                </button>
+              </div>
+            </div>
+            <div class="asset-editor-body">
+              <textarea class="asset-textarea" id="assetTextarea"></textarea>
+            </div>
+            <div class="asset-editor-footer">
+              <p>*Direct updates automatically optimize the virality index.</p>
+              <button class="btn btn-primary" onclick="saveAssetEdits()" style="padding: 8px 16px; font-size: 0.8rem;">Save Copy</button>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Virality & Monetization -->
+          <div class="asset-sidebar">
+            
+            <!-- Virality Card -->
+            <div class="virality-card">
+              <div class="asset-sidebar-title">
+                <i data-lucide="trending-up"></i>
+                Virality Index
+              </div>
+
+              <div class="virality-summary">
+                <div class="virality-gauge">
+                  <svg>
+                    <circle class="virality-gauge-track" cx="35" cy="35" r="30" />
+                    <circle class="virality-gauge-fill" id="gaugeCircle" cx="35" cy="35" r="30" stroke-dasharray="188.4" stroke-dashoffset="28.2" />
+                  </svg>
+                  <span class="virality-gauge-value" id="gaugeValue">85</span>
+                </div>
+                <div class="virality-status">
+                  <h6 id="viralityRank">High Potential</h6>
+                  <p>Predicted top 15% in platform clicks</p>
+                </div>
+              </div>
+
+              <div class="virality-metrics-list">
+                
+                <div class="virality-metric-item">
+                  <div class="virality-metric-info">
+                    <span>Hook Strength</span>
+                    <span id="score-hook">88%</span>
+                  </div>
+                  <div class="virality-metric-bar">
+                    <div class="virality-metric-fill" id="bar-hook" style="width: 88%;"></div>
+                  </div>
+                </div>
+
+                <div class="virality-metric-item">
+                  <div class="virality-metric-info">
+                    <span>Readability Index</span>
+                    <span id="score-readability">91%</span>
+                  </div>
+                  <div class="virality-metric-bar">
+                    <div class="virality-metric-fill" id="bar-readability" style="width: 91%;"></div>
+                  </div>
+                </div>
+
+                <div class="virality-metric-item">
+                  <div class="virality-metric-info">
+                    <span>Trend Alignment</span>
+                    <span id="score-trend">79%</span>
+                  </div>
+                  <div class="virality-metric-bar">
+                    <div class="virality-metric-fill" id="bar-trend" style="width: 79%;"></div>
+                  </div>
+                </div>
+
+                <div class="virality-metric-item">
+                  <div class="virality-metric-info">
+                    <span>Sharing Probability</span>
+                    <span id="score-shares">70%</span>
+                  </div>
+                  <div class="virality-metric-bar">
+                    <div class="virality-metric-fill" id="bar-shares" style="width: 70%;"></div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="virality-tips">
+                <span class="asset-sidebar-title" style="font-size:0.65rem; margin-bottom:8px;">AI optimization tips</span>
+                <ul id="viralityTipsList">
+                  <li>Strong initial hook matching witty guidelines.</li>
+                  <li>Good line spacing and visual structure.</li>
+                  <li>Includes interactive call-to-actions.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Monetization Card -->
+            <div class="monetization-card">
+              <div class="asset-sidebar-title">
+                <i data-lucide="dollar-sign"></i>
+                Monetization Guidance
+              </div>
+              <div class="monetization-section">
+                
+                <div class="money-block">
+                  <span>Sponsorship Slot</span>
+                  <p id="moneySponsor">Include sponsored SaaS shoutout mid-post.</p>
+                </div>
+
+                <div class="money-block">
+                  <span>Product Mention</span>
+                  <p id="moneyMention">Reference digital guide in profile link.</p>
+                </div>
+
+                <div class="money-block">
+                  <span>Revenue Channels</span>
+                  <div class="money-badges" id="moneyPaths">
+                    <span class="money-badge">Consulting Leads</span>
+                    <span class="money-badge">Course Sales</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- TAB 4: CONTENT CALENDAR -->
+      <div class="tab-content" id="tab-calendar">
+        <div class="calendar-card">
+          <div class="calendar-card-header">
+            <h3>Distribution Calendar Map</h3>
+            <button class="btn btn-primary" onclick="goToAssetHubChecked()" style="padding: 8px 16px; font-size: 0.8rem;">
+              <i data-lucide="plus"></i>
+              Add to Calendar
+            </button>
+          </div>
+
+          <div class="calendar-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scheduled Asset</th>
+                  <th>Channel</th>
+                  <th>Distribution Time</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="calendarTableBody">
+                <!-- Dynamic Events row -->
+                <tr>
+                  <td colspan="5" style="text-align:center; color:var(--slate-400); padding: 32px 0;">
+                    No distribution posts queued. Navigate to the Asset Hub to schedule files.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Visual Calendar grid -->
+          <div class="calendar-grid-card">
+            <h4 class="asset-sidebar-title" style="margin-bottom:16px;">Monthly Distribution Matrix</h4>
+            <div class="calendar-grid-days">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-grid-dates" id="calendarGridDates">
+              <!-- Render calendar dates dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 5: ANALYTICS -->
+      <div class="tab-content" id="tab-analytics">
+        
+        <!-- Summary Cards -->
+        <div class="analytics-summary-cards">
+          
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+              <i data-lucide="eye"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="analyticViews">24,500</span>
+              </div>
+              <span class="stat-label">Total Impressions</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-purple">
+              <i data-lucide="mouse-pointer-click"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="analyticClicks">1,240</span>
+              </div>
+              <span class="stat-label">Total Clicks</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-teal">
+              <i data-lucide="target"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="analyticConversions">188</span>
+              </div>
+              <span class="stat-label">Total Leads</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-amber">
+              <i data-lucide="clock"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-value-container">
+                <span class="stat-value" id="analyticTimeSaved">16h</span>
+              </div>
+              <span class="stat-label">Content Time Saved</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Chart -->
+        <div class="analytics-chart-card">
+          <div class="dash-card-header">
+            <h4>7-Day Distribution Trend</h4>
+            <p>Daily reach metrics tracked over platform copies</p>
+          </div>
+
+          <div class="chart-container">
+            <svg class="chart-svg-box" viewBox="0 0 600 160">
+              <!-- Grid lines -->
+              <line x1="0" y1="0" x2="600" y2="0" stroke="#cbd5e1" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="40" x2="600" y2="40" stroke="#e2e8f0" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="80" x2="600" y2="80" stroke="#e2e8f0" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="120" x2="600" y2="120" stroke="#e2e8f0" stroke-dasharray="4 4"></line>
+              <line x1="0" y1="160" x2="600" y2="160" stroke="#cbd5e1" stroke-width="1.5"></line>
+              
+              <!-- Shading under line -->
+              <path d="M 0 110 L 100 135 L 200 95 L 300 70 L 400 110 L 500 50 L 600 85 L 600 160 L 0 160 Z" fill="rgba(79, 70, 229, 0.08)"></path>
+              <!-- Sparkline line path -->
+              <path d="M 0 110 L 100 135 L 200 95 L 300 70 L 400 110 L 500 50 L 600 85" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"></path>
+              
+              <!-- Points -->
+              <circle cx="0" cy="110" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="100" cy="135" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="200" cy="95" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="300" cy="70" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="400" cy="110" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="500" cy="50" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+              <circle cx="600" cy="85" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="2"></circle>
+            </svg>
+            <div class="chart-labels-x">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <span class="legend-box" style="background-color: var(--primary);"></span>
+                Daily Impressions
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 6: SETTINGS -->
+      <div class="tab-content" id="tab-settings">
+        <div class="settings-box">
+          <div class="settings-section-header">
+            <h4>Prototype Configurations</h4>
+            <p>Modify default settings for simulated outputs</p>
+          </div>
+
+          <div class="settings-input-group">
+            <label>Target Audience Profile</label>
+            <select class="form-input" id="settingsAudience" onchange="saveSettings()">
+              <option value="tech">Tech & SaaS Professionals</option>
+              <option value="lifestyle">Lifestyle & Influencers</option>
+              <option value="marketing">Digital Marketers & Growth Hackers</option>
+              <option value="finance">Finance & Crypto Traders</option>
+            </select>
+          </div>
+
+          <div class="info-box">
+            <i data-lucide="info"></i>
+            <div>
+              <h6>Zero Setup Prototype Mode</h6>
+              <p>
+                All generation algorithms are processed client-side. Content is securely saved in your browser's local cache. No databases or API keys are required for this sandbox.
+              </p>
+            </div>
+          </div>
+
+          <div class="credits-card">
+            <h5>Created for TriNova</h5>
+            <p>High-fidelity static dashboard prototype for Content Repurposing Engine AI brief.</p>
+            <div class="credits-version">Version 1.0.0 • Prototype</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- MODAL: SCHEDULE POPUP -->
+    <div class="modal-overlay" id="scheduleModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h4><i data-lucide="calendar"></i>Schedule Distribution</h4>
+          <button class="modal-close" onclick="closeScheduleModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-selected-asset-box">
+            <div class="modal-selected-asset-icon bg-linkedin" id="modalAssetIconBg">
+              <i data-lucide="linkedin" id="modalAssetIcon"></i>
+            </div>
+            <div class="modal-selected-asset-info">
+              <span>Optimizing Channel</span>
+              <span id="modalAssetPlatformName">LinkedIn Post</span>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label>Select Date</label>
+              <input class="form-input" type="date" id="modalScheduleDate" required />
+            </div>
+            <div class="form-group">
+              <label>Target Time</label>
+              <input class="form-input" type="time" id="modalScheduleTime" value="09:00" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.8rem;" onclick="closeScheduleModal()">Cancel</button>
+          <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="confirmScheduleAsset()">Schedule Post</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // State Variables
+    let assets = [];
+    let calendarEvents = [];
+    let currentPlatform = 'linkedin';
+    let activeTabId = 'dashboard';
+
+    // Ingest Demo loader Helper
+    function loadDemoText() {
+      document.getElementById('ingestTitle').value = "10 Mind-Blowing Hacks to scale your SaaS to $10k MRR";
+      document.getElementById('ingestText').value = `Scaling a software business is incredibly tough. Most founders get stuck in the early stages because they focus on building features rather than distribution. To get to $10,000 in Monthly Recurring Revenue (MRR), you must spend 80% of your time on marketing and 20% on product development.
+
+Here are 5 core strategies we used:
+1. Micro-influencer collaborations on LinkedIn: Reach out to tech leaders with 10k-50k followers and offer free team accounts in exchange for feedback and natural shoutouts.
+2. Cold email outbound sequence that actually works: Send highly personalized video recordings showing how your tool solves their exact problem. Keep it under 60 seconds.
+3. Build in Public on Twitter: Share daily metrics, failures, code snippets, and customer feedback. People buy from people, not faceless corporations.
+4. Launch on Product Hunt, BetaList, and HackerNews: Do not just list your product. Write a compelling story about why you built it.
+5. Create a friction-free free-trial experience: Avoid requiring credit cards up front. Let users see the core value loop within the first 3 minutes of sign up.`;
+      document.getElementById('ingestType').value = "blog";
+      document.getElementById('ingestTone').value = "witty";
+      document.getElementById('ingestAudience').value = "SaaS founders, Indie Hackers, Software Engineers";
+      
+      updateCharCount();
+      showToast("Demo content loaded!");
+    }
+
+    // Update Char counts
+    function updateCharCount() {
+      const text = document.getElementById('ingestText').value;
+      document.getElementById('textareaCharcount').innerText = `${text.length} characters`;
+    }
+
+    // Switch View Tabs
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      
+      // Update UI
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      const clickedBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.innerText.toLowerCase().includes(tabId === 'analytics' ? 'performance' : tabId));
+      if (clickedBtn) clickedBtn.classList.add('active');
+      
+      // Update Header Title
+      document.getElementById('headerTitle').innerText = tabId === 'ingest' ? 'Ingest Content' : tabId.charAt(0).toUpperCase() + tabId.slice(1);
+      
+      if (tabId === 'calendar') {
+        renderCalendar();
+      }
+      
+      lucide.createIcons();
+    }
+
+    // Toast Notification helper
+    function showToast(message) {
+      const toast = document.getElementById('toastBox');
+      document.getElementById('toastMessage').innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Form Reset
+    function clearIngestForm() {
+      document.getElementById('ingestTitle').value = '';
+      document.getElementById('ingestText').value = '';
+      document.getElementById('ingestAudience').value = '';
+      updateCharCount();
+    }
+
+    // Ingest hub safety check
+    function goToAssetHubChecked() {
+      if (assets.length === 0) {
+        showToast("Please ingest content and generate assets first!");
+        switchTab('ingest');
+      } else {
+        switchTab('assets');
+      }
+    }
+
+    // Load Local cache on startup
+    window.onload = function() {
+      const savedAssets = localStorage.getItem('trinova_assets');
+      const savedEvents = localStorage.getItem('trinova_calendar');
+      const savedAudience = localStorage.getItem('trinova_settings_audience');
+      
+      if (savedAssets) {
+        assets = JSON.parse(savedAssets);
+        document.getElementById('assetsEmptyState').style.display = 'none';
+        document.getElementById('assetsMainLayout').style.display = 'grid';
+        document.getElementById('navAssetCount').innerText = assets.length;
+        document.getElementById('navAssetCount').style.display = 'inline-block';
+        updateAssetHubUI();
+      }
+      
+      if (savedEvents) {
+        calendarEvents = JSON.parse(savedEvents);
+      }
+      
+      if (savedAudience) {
+        document.getElementById('settingsAudience').value = savedAudience;
+      }
+      
+      updateDashboardStats();
+      renderCalendar();
+      lucide.createIcons();
+    };
+
+    // Save Settings
+    function saveSettings() {
+      const aud = document.getElementById('settingsAudience').value;
+      localStorage.setItem('trinova_settings_audience', aud);
+      showToast("Settings saved successfully!");
+    }
+
+    // Ingestion simulation workflow
+    async function executeSimulation(e) {
+      e.preventDefault();
+      
+      const title = document.getElementById('ingestTitle').value;
+      const text = document.getElementById('ingestText').value;
+      const type = document.getElementById('ingestType').value;
+      const tone = document.getElementById('ingestTone').value;
+      const audience = document.getElementById('ingestAudience').value;
+
+      document.getElementById('ingestPanel').style.display = 'none';
+      document.getElementById('ingestLoader').style.display = 'flex';
+      
+      const steps = [
+        "Analyzing source content theme structures...",
+        "Extracting raw takeaways and key quotes...",
+        "Formulating optimal platform hooks...",
+        "Structuring multi-platform outputs...",
+        "Calculating predictive hook/shares score index...",
+        "Compiling contextual monetization guides...",
+        "Saving assets to local prototype repository..."
+      ];
+
+      for (let i = 0; i < steps.length; i++) {
+        document.getElementById('loaderStepText').innerText = steps[i];
+        document.getElementById('loaderProgressFill').style.width = `${((i + 1) / steps.length) * 100}%`;
+        await new Promise(r => setTimeout(r, 500));
+      }
+
+      // Generate simulated assets
+      const sentences = text.replace(/\n/g, ' ').split('.').map(s => s.trim()).filter(s => s.length > 15);
+      const key_point_1 = sentences[0] || "Optimizing content workflow requires distribution systems.";
+      const key_point_2 = sentences[1] || "SaaS products scale on natural word-of-mouth loops.";
+      const key_point_3 = sentences[2] || "Build in public to secure trust and authority.";
+
+      assets = [
+        {
+          platform: 'linkedin',
+          content_text: `🚀 **Repurposing: The Secret Weapon for Creators** 🚀\n\nEver feel like you are on a content treadmill? Running fast but staying in the same place?\n\nHere is a major insight from our latest piece: *"${title}"*\n\nKey takeaways:\n• **Strategic Shift**: ${key_point_1}\n• **Efficiency Focus**: ${key_point_2}\n• **Scale**: ${key_point_3}\n\nWhy re-create when you can repurpose? 🔄\n\nWhat is your biggest blocker when adapting content for multiple channels? Let's discuss in the comments!\n\n#ContentStrategy #Marketing #Creators #ContentRepurposing #TriNova`,
+          virality_score: 85,
+          virality_breakdown: { hook: 88, readability: 91, trend_alignment: 79, shares_potential: 70, reasons: ["Strong initial hook matching tone guidelines.", "High readability score with bullet points.", "Aligned with current trending topics in SAAS."] },
+          monetization_guidance: { sponsorship_idea: "Insert a 15-second sponsor shout-out for an AI tool or productivity SaaS in the midsection.", product_mention: "Link to your core course or tool as a solution to the 'content treadmill' problem.", revenue_paths: ["Newsletter Signups", "Consulting Leads"] }
+        },
+        {
+          platform: 'twitter',
+          content_text: `1/ Content creation is broken. Creators spend ~70% of their time reshaping content for different platforms.\n\nLet's dissect the core insights from: "${title}" 🧵👇\n\n2/ First up: ${key_point_1}\n\nWithout a clear strategy, your messaging gets diluted. \n\n3/ Secondly: ${key_point_2}\n\nThe solution isn't working harder. It's building a smarter distribution engine.\n\n4/ Another major takeaway: ${key_point_3}\n\nOne source. Ten outputs. Infinite leverage.\n\n5/ Finally: Adapt the tone. Tailor the length. Win the channel. \n\nIf you found this thread helpful, RT the first tweet and follow for more hacks! 🔄`,
+          virality_score: 80,
+          virality_breakdown: { hook: 82, readability: 85, trend_alignment: 88, shares_potential: 75, reasons: ["Clean thread structure and concise parts.", "High hook interest index.", "Shares call-to-actions included."] },
+          monetization_guidance: { sponsorship_idea: "Place a sponsored link to a newsletter tool in the 4th tweet of the thread.", product_mention: "Mention your main repurposing service in the final tweet call-to-action.", revenue_paths: ["Affiliate Commissions", "Digital Sales"] }
+        },
+        {
+          platform: 'instagram',
+          content_text: `[VISUAL CUE: Host looking stressed at a laptop screen, holding hands to their face. Pop-up text: '70% OF CREATOR TIME WASTED!']\n[AUDIO CUE: Tense, dramatic synth beat begins]\n\nHOST: "Did you know that typical creators manage five different platforms, but lose up to eighty percent of their reach just because they aren't adapting the format?"\n\n[VISUAL CUE: Quick cut to the host smiling, holding a phone showing dynamic dashboards]\n[AUDIO CUE: Upbeat, energetic transition music]\n\nHOST: "Here is the cheat code from '${title}':"\n\nHOST: "Point one: ${key_point_1.substring(0, 50)}..."\nHOST: "Point two: ${key_point_2.substring(0, 50)}..."\n\n[VISUAL CUE: Text on screen: 'WORK SMARTER, NOT HARDER']\n\nHOST: "Stop starting from scratch. Grab our Content Repurposing Guide in the bio!"\n\n[AUDIO CUE: Music fades out with a chime]`,
+          virality_score: 82,
+          virality_breakdown: { hook: 85, readability: 80, trend_alignment: 85, shares_potential: 80, reasons: ["High emotional triggers at 3 seconds.", "Clear visual change logs.", "Audible pacing matches reels templates."] },
+          monetization_guidance: { sponsorship_idea: "Visual overlay of sponsor logo during the 'work smarter' segment.", product_mention: "Verbal mention: 'Get my template link in the bio to save 10 hours this week.'", revenue_paths: ["Subscriptions", "Brand Deals"] }
+        },
+        {
+          platform: 'newsletter',
+          content_text: `Subject: Reclaiming 80% of your creative time (Inside: ${title})\n\nHey Creator,\n\nWe’ve all been there. You spend 10 hours researching, writing, and perfecting a masterpiece. You publish it. It does great.\n\nBut then comes the dread. You need to write a LinkedIn post. An X thread. An email. A script. \n\nSuddenly, your creative energy is drained by formatting chores.\n\nIn our latest discussion on "${title}", we broke down how to break this loop.\n\nHere are the three pillars you need to know:\n1. **Audience-Aware Adaptation**: You can't copy-paste.\n2. **Virality Scoring**: Score hooks before publishing.\n3. **Monetization Alignment**: Contextual placements.\n\nAs we discussed: "${key_point_1}"\n\nTo your growth,\nTriNova Team`,
+          virality_score: 78,
+          virality_breakdown: { hook: 80, readability: 88, trend_alignment: 70, shares_potential: 74, reasons: ["Personal, friendly newsletter opening.", "Formatted headers keep interest high.", "Clear solution statement."] },
+          monetization_guidance: { sponsorship_idea: "Dedicated header banner sponsor slot + 50-word native ad in the middle of email.", product_mention: "Promote your 'Creator Engine Pro' subscription tier.", revenue_paths: ["Sponsorship fees", "Premium Subscriptions"] }
+        },
+        {
+          platform: 'blog_outline',
+          content_text: `# Guide: Outlining Content Distribution\n\n## Section 1: Ingestion Pipelines\n* Focus: Ingestion of outlines and transcripts.\n* *Insight*: ${key_point_1}\n\n## Section 2: Audience Scaling\n* Tone matches selected audience personas.\n* *Insight*: ${key_point_2}\n\n## Section 3: Value Loops\n* Creating high-retention call-to-actions.\n* *Insight*: ${key_point_3}`,
+          virality_score: 72,
+          virality_breakdown: { hook: 75, readability: 78, trend_alignment: 65, shares_potential: 70, reasons: ["Clean structural breakdown.", "Optimized search engine tags.", "Action points at the footer."] },
+          monetization_guidance: { sponsorship_idea: "Contextual ad links inside H2 sections.", product_mention: "Add a floating CTA banner promoting your SaaS widget.", revenue_paths: ["Display ads", "Affiliate links"] }
+        }
+      ];
+
+      localStorage.setItem('trinova_assets', JSON.stringify(assets));
+      
+      // Hide loader, reset inputs
+      document.getElementById('ingestLoader').style.display = 'none';
+      document.getElementById('ingestPanel').style.display = 'block';
+      clearIngestForm();
+      
+      // Toggle views
+      document.getElementById('assetsEmptyState').style.display = 'none';
+      document.getElementById('assetsMainLayout').style.display = 'grid';
+      document.getElementById('navAssetCount').innerText = assets.length;
+      document.getElementById('navAssetCount').style.display = 'inline-block';
+      
+      currentPlatform = 'linkedin';
+      updateAssetHubUI();
+      updateDashboardStats();
+      showToast("Repurposed successfully! View generated copies in Hub.");
+      switchTab('assets');
+    }
+
+    // Render copies and cards in Asset Hub
+    function updateAssetHubUI() {
+      const asset = assets.find(a => a.platform === currentPlatform);
+      if (!asset) return;
+
+      // Update Menu active states
+      document.querySelectorAll('.asset-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`btnTab-${currentPlatform}`).classList.add('active');
+
+      // Update Editor title & icons
+      const meta = getPlatformMeta(currentPlatform);
+      const editorIcon = document.getElementById('editorIcon');
+      editorIcon.className = `platform-badge-pill ${meta.color}`;
+      editorIcon.innerHTML = `<i data-lucide="${meta.iconName}"></i>`;
+      document.getElementById('editorTitle').innerText = meta.title;
+
+      // Text content
+      document.getElementById('assetTextarea').value = asset.content_text;
+
+      // Update Virality circular gauge
+      document.getElementById('gaugeValue').innerText = asset.virality_score;
+      const offset = 188.4 * (1 - asset.virality_score / 100);
+      document.getElementById('gaugeCircle').setAttribute('stroke-dashoffset', offset);
+
+      // Virality metrics
+      document.getElementById('score-hook').innerText = `${asset.virality_breakdown.hook}%`;
+      document.getElementById('bar-hook').style.width = `${asset.virality_breakdown.hook}%`;
+      
+      document.getElementById('score-readability').innerText = `${asset.virality_breakdown.readability}%`;
+      document.getElementById('bar-readability').style.width = `${asset.virality_breakdown.readability}%`;
+
+      document.getElementById('score-trend').innerText = `${asset.virality_breakdown.trend_alignment}%`;
+      document.getElementById('bar-trend').style.width = `${asset.virality_breakdown.trend_alignment}%`;
+
+      document.getElementById('score-shares').innerText = `${asset.virality_breakdown.shares_potential}%`;
+      document.getElementById('bar-shares').style.width = `${asset.virality_breakdown.shares_potential}%`;
+
+      // Tips List
+      const tipsList = document.getElementById('viralityTipsList');
+      tipsList.innerHTML = '';
+      asset.virality_breakdown.reasons.forEach(r => {
+        const li = document.createElement('li');
+        li.innerText = r;
+        tipsList.appendChild(li);
+      });
+
+      // Update Monetization Card
+      document.getElementById('moneySponsor').innerText = asset.monetization_guidance.sponsorship_idea;
+      document.getElementById('moneyMention').innerText = asset.monetization_guidance.product_mention;
+      
+      const pathsWrap = document.getElementById('moneyPaths');
+      pathsWrap.innerHTML = '';
+      asset.monetization_guidance.revenue_paths.forEach(p => {
+        const badge = document.createElement('span');
+        badge.className = 'money-badge';
+        badge.innerText = p;
+        pathsWrap.appendChild(badge);
+      });
+
+      // Update Menu score numbers
+      assets.forEach(a => {
+        const item = document.getElementById(`menuScore-${a.platform}`);
+        if (item) item.innerText = `${a.virality_score}%`;
+      });
+
+      lucide.createIcons();
+    }
+
+    // Platform Metadata mapping helper
+    function getPlatformMeta(plat) {
+      switch(plat) {
+        case 'linkedin':
+          return { title: 'LinkedIn Post', iconName: 'linkedin', color: 'bg-linkedin' };
+        case 'twitter':
+          return { title: 'X (Twitter) Thread', iconName: 'message-circle', color: 'bg-twitter' };
+        case 'instagram':
+          return { title: 'Instagram Reels Script', iconName: 'instagram', color: 'bg-instagram' };
+        case 'newsletter':
+          return { title: 'Email Newsletter', iconName: 'mail', color: 'bg-newsletter' };
+        case 'blog_outline':
+          return { title: 'Blog Outline', iconName: 'file-text', color: 'bg-blog' };
+      }
+    }
+
+    function selectAssetTab(plat) {
+      currentPlatform = plat;
+      updateAssetHubUI();
+    }
+
+    // Save edited changes
+    function saveAssetEdits() {
+      const idx = assets.findIndex(a => a.platform === currentPlatform);
+      if (idx === -1) return;
+
+      const newText = document.getElementById('assetTextarea').value;
+      assets[idx].content_text = newText;
+      
+      // Simulate score optimization
+      if (assets[idx].virality_score < 96) {
+        assets[idx].virality_score += 2;
+      }
+
+      localStorage.setItem('trinova_assets', JSON.stringify(assets));
+      updateAssetHubUI();
+      updateDashboardStats();
+      showToast("Copy edits saved successfully!");
+    }
+
+    // Copy to clipboard
+    function copyAssetContent() {
+      const text = document.getElementById('assetTextarea').value;
+      navigator.clipboard.writeText(text);
+      showToast("Copied to clipboard!");
+    }
+
+    // Dynamic stats manager
+    function updateDashboardStats() {
+      const timeSaved = assets.length > 0 ? assets.length * 4 : 16;
+      document.getElementById('statTimeSaved').innerText = `${timeSaved}h`;
+      document.getElementById('analyticTimeSaved').innerText = `${timeSaved}h`;
+
+      const views = assets.length > 0 ? 24500 + assets.length * 5200 : 24500;
+      document.getElementById('statViews').innerText = views.toLocaleString();
+      document.getElementById('analyticViews').innerText = views.toLocaleString();
+
+      const conversions = assets.length > 0 ? Math.floor(views * 0.0076) : 188;
+      document.getElementById('statConversions').innerText = conversions;
+      document.getElementById('analyticConversions').innerText = conversions;
+      document.getElementById('analyticClicks').innerText = Math.floor(views * 0.05).toLocaleString();
+
+      document.getElementById('statScheduled').innerText = calendarEvents.length;
+
+      // Update platform averages on dashboard
+      assets.forEach(a => {
+        const rowVal = document.getElementById(`dashScore-${a.platform}`);
+        if (rowVal) rowVal.innerText = `${a.virality_score}% Score`;
+        const rowFill = document.getElementById(`dashBar-${a.platform}`);
+        if (rowFill) rowFill.style.width = `${a.virality_score}%`;
+      });
+    }
+
+    // MODAL SCHEDULER POPUP
+    function openScheduleModal() {
+      const asset = assets.find(a => a.platform === currentPlatform);
+      if (!asset) return;
+
+      const meta = getPlatformMeta(currentPlatform);
+      document.getElementById('modalAssetPlatformName').innerText = meta.title;
+      document.getElementById('modalAssetIconBg').className = `modal-selected-asset-icon ${meta.color}`;
+      document.getElementById('modalAssetIcon').setAttribute('data-lucide', meta.iconName);
+
+      // Default to today date
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('modalScheduleDate').value = today;
+
+      document.getElementById('scheduleModal').classList.add('active');
+      lucide.createIcons();
+    }
+
+    function closeScheduleModal() {
+      document.getElementById('scheduleModal').classList.remove('active');
+    }
+
+    // Confirm Schedule Event
+    function confirmScheduleAsset() {
+      const date = document.getElementById('modalScheduleDate').value;
+      const time = document.getElementById('modalScheduleTime').value;
+
+      if (!date || !time) {
+        showToast("Please enter a valid date and time.");
+        return;
+      }
+
+      const meta = getPlatformMeta(currentPlatform);
+      const newEvent = {
+        id: Date.now(),
+        platform: currentPlatform,
+        date: date,
+        time: time,
+        title: meta.title,
+        icon: meta.iconName,
+        badgeClass: `platform-badge-` + (currentPlatform === 'linkedin' ? 'li' : currentPlatform === 'twitter' ? 'tw' : currentPlatform === 'instagram' ? 'ig' : currentPlatform === 'newsletter' ? 'nl' : 'bo'),
+        status: 'scheduled'
+      };
+
+      calendarEvents.push(newEvent);
+      localStorage.setItem('trinova_calendar', JSON.stringify(calendarEvents));
+      
+      closeScheduleModal();
+      updateDashboardStats();
+      renderCalendar();
+      showToast(`Asset scheduled for ${date} at ${time}!`);
+    }
+
+    // Delete Calendar Event
+    function deleteCalendarEvent(id) {
+      if(!confirm("Cancel this scheduled post?")) return;
+      calendarEvents = calendarEvents.filter(e => e.id !== id);
+      localStorage.setItem('trinova_calendar', JSON.stringify(calendarEvents));
+      updateDashboardStats();
+      renderCalendar();
+      showToast("Post removed from calendar.");
+    }
+
+    // Publish Calendar Event immediately
+    function publishCalendarEventNow(id) {
+      const idx = calendarEvents.findIndex(e => e.id === id);
+      if (idx === -1) return;
+      calendarEvents[idx].status = 'published';
+      localStorage.setItem('trinova_calendar', JSON.stringify(calendarEvents));
+      renderCalendar();
+      showToast("Published immediately!");
+    }
+
+    // Render Calendar Lists & Matrix Grids
+    function renderCalendar() {
+      const tbody = document.getElementById('calendarTableBody');
+      tbody.innerHTML = '';
+
+      if (calendarEvents.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center; color:var(--slate-400); padding: 32px 0;">
+              No distribution posts queued. Navigate to the Asset Hub to schedule files.
+            </td>
+          </tr>
+        `;
+      } else {
+        calendarEvents.forEach(evt => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="table-cell-title">${evt.title} Generation Copy</td>
+            <td>
+              <span class="platform-badge ${evt.badgeClass}">
+                <i data-lucide="${evt.icon}" style="width:12px; height:12px;"></i>
+                ${evt.title}
+              </span>
+            </td>
+            <td>${evt.date} at ${evt.time}</td>
+            <td>
+              <span class="status-badge status-badge-${evt.status}">${evt.status}</span>
+            </td>
+            <td class="table-actions">
+              ${evt.status === 'scheduled' ? `<button class="btn-link" onclick="publishCalendarEventNow(${evt.id})">Publish Now</button>` : ''}
+              <button class="btn-link btn-link-danger" onclick="deleteCalendarEvent(${evt.id})">Delete</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render Visual Day-Matrix Grid (Simulate grid representation)
+      const grid = document.getElementById('calendarGridDates');
+      grid.innerHTML = '';
+
+      const todayDate = new Date();
+      const currentDay = todayDate.getDate();
+
+      for (let i = 1; i <= 28; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'calendar-date-cell' + (i === currentDay ? ' today' : '');
+        
+        // Find events on this calendar index day
+        // Check date logic based on current year/month
+        const formattedDateString = `${todayDate.getFullYear()}-${String(todayDate.getMonth() + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+        const dayEvts = calendarEvents.filter(e => e.date === formattedDateString);
+
+        let dotsHtml = '';
+        if (dayEvts.length > 0) {
+          dotsHtml = '<div class="calendar-dots-wrapper">';
+          dayEvts.forEach(de => {
+            const meta = getPlatformMeta(de.platform);
+            let color = '#0077b5';
+            if (de.platform === 'twitter') color = '#000';
+            if (de.platform === 'instagram') color = '#e1306c';
+            if (de.platform === 'newsletter') color = '#0d9488';
+            if (de.platform === 'blog_outline') color = '#4f46e5';
+            dotsHtml += `<span class="calendar-dot" style="background-color: ${color};"></span>`;
+          });
+          dotsHtml += '</div>';
+        }
+
+        cell.innerHTML = `
+          <span>${i}</span>
+          ${dotsHtml}
+        `;
+        grid.appendChild(cell);
+      }
+
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

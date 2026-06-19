@@ -1,0 +1,16 @@
+﻿.env
+backend/.env
+*.env
+__pycache__/
+*.pyc
+backend/__pycache__/
+venv/
+.venv/
+node_modules/
+frontend/node_modules/
+dist/
+.vite/
+*.db
+backend/content_repurpose.db
+.DS_Store
+Thumbs.db
