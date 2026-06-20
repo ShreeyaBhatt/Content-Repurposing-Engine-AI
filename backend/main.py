@@ -1,5 +1,6 @@
 import os
 import random
+import asyncio
 from datetime import datetime, timedelta
 from typing import List, Optional
 from fastapi import FastAPI, Depends, HTTPException, status
@@ -27,7 +28,7 @@ def startup_event():
     init_db()
 
 @app.post("/api/repurpose", response_model=List[schemas.RepurposedAssetResponse])
-def repurpose_content(payload: schemas.SourceContentCreate, db: Session = Depends(get_db)):
+async def repurpose_content(payload: schemas.SourceContentCreate, db: Session = Depends(get_db)):
     # 1. Create and save source content
     source = SourceContent(
         title=payload.title,
@@ -39,14 +40,19 @@ def repurpose_content(payload: schemas.SourceContentCreate, db: Session = Depend
     db.commit()
     db.refresh(source)
 
-    # 2. Run repurposer (Gemini or Mock)
-    # Checks if API key is stored in environment, else uses mock
+    # 2. Run repurposer (Gemini or Mock) in a thread so the event loop is not blocked.
+    # generate_content() is a blocking network call — run_in_executor offloads it
+    # to a background thread, freeing FastAPI to handle other requests while waiting.
     repurposer = ContentRepurposer()
-    generated_assets = repurposer.repurpose(
-        title=source.title,
-        text=source.original_text,
-        source_type=source.source_type,
-        tone=source.tone
+    loop = asyncio.get_event_loop()
+    generated_assets = await loop.run_in_executor(
+        None,  # uses the default ThreadPoolExecutor
+        lambda: repurposer.repurpose(
+            title=source.title,
+            text=source.original_text,
+            source_type=source.source_type,
+            tone=source.tone
+        )
     )
 
     # 3. Save generated assets to database
@@ -62,12 +68,11 @@ def repurpose_content(payload: schemas.SourceContentCreate, db: Session = Depend
         )
         db.add(db_asset)
         db_assets.append(db_asset)
-    
+
     db.commit()
     for db_asset in db_assets:
         db.refresh(db_asset)
 
-    # 4. Generate some mock initial analytics for these assets if published
     return db_assets
 
 @app.get("/api/assets", response_model=List[schemas.RepurposedAssetResponse])

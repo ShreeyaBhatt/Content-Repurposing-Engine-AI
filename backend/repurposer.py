@@ -27,9 +27,15 @@ class ContentRepurposer:
         if self.api_key:
             try:
                 genai.configure(api_key=self.api_key)
-                # Using gemini-1.5-flash as default fast model
-                self.model = genai.GenerativeModel('gemini-2.5-flash')                
-                logger.info("Gemini API successfully configured.")
+                # gemini-1.5-flash: faster and cheaper than 2.5-flash for structured JSON tasks
+                self.model = genai.GenerativeModel(
+                    model_name='gemini-1.5-flash',
+                    generation_config=genai.types.GenerationConfig(
+                        temperature=0.7,        # balanced creativity vs. consistency
+                        max_output_tokens=4096, # cap output to prevent Gemini over-generating
+                    )
+                )
+                logger.info("Gemini API successfully configured (gemini-1.5-flash).")
             except Exception as e:
                 logger.error(f"Failed to configure Gemini API: {e}")
 
