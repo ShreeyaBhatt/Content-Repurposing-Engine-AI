@@ -176,7 +176,6 @@ function App() {
     setIsAnalyzing(true);
     setAnalysisStep(0);
 
-    // Dynamic step animation (simulation for visual wow factor)
     const steps = [
       "Uploading raw content...",
       "Analyzing content themes and structures...",
@@ -188,38 +187,48 @@ function App() {
       "Wrapping assets in database..."
     ];
 
-    for (let i = 0; i < steps.length - 1; i++) {
-      await new Promise(resolve => setTimeout(resolve, 600));
-      setAnalysisStep(i + 1);
-    }
+    // ── FIX: Run animation AND API call at the same time ──────────────────
+    // Previously: animation ran for 4.8s THEN the API call started.
+    // Now: both start simultaneously. Animation ticks every 600ms while
+    // Gemini processes in the background. Total wait = max(animation, API)
+    // instead of animation + API chained together.
+
+    // Animation loop promise (runs for ~4.8s showing step-by-step progress)
+    const animationPromise = (async () => {
+      for (let i = 0; i < steps.length - 1; i++) {
+        await new Promise(resolve => setTimeout(resolve, 600));
+        setAnalysisStep(i + 1);
+      }
+    })();
+
+    // API call promise (starts immediately, usually 3–6s with Gemini)
+    const apiPromise = fetch(`${API_BASE}/repurpose`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title,
+        original_text: originalText,
+        source_type: sourceType,
+        tone
+      })
+    });
 
     try {
-      const res = await fetch(`${API_BASE}/repurpose`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title,
-          original_text: originalText,
-          source_type: sourceType,
-          tone
-        })
-      });
+      // Wait for BOTH to finish — whichever takes longer determines total wait
+      const [, res] = await Promise.all([animationPromise, apiPromise]);
 
       if (res.ok) {
         const data = await res.json();
         setAssets(data);
         showToast("AI Repurposing completed successfully!");
-        
-        // Select first asset in Hub
+
         if (data.length > 0) {
           setActivePlatform(data[0].platform);
         }
-        
-        // Refresh other stats
+
         fetchAnalytics();
         fetchCalendarEvents();
-        
-        // Redirect to Asset Hub
+
         setTimeout(() => {
           setIsAnalyzing(false);
           setActiveTab('assets');
